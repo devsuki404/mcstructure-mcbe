@@ -1,7 +1,8 @@
 // Resource-pack texture resolution + atlas building (PNG + TGA).
 import * as THREE from 'three';
 
-const RP = '/rp/';
+import { SERVER } from './server.js';
+const RP = SERVER + '/rp/';
 const TILE = 16;
 
 export const TINT = {
@@ -107,7 +108,7 @@ export class TexturePack {
     const p = (async () => {
       let img = null;
       try {
-        const r = await fetch('/rptex/' + path);
+        const r = await fetch(SERVER + '/rptex/' + path);
         if (r.ok) {
           const buf = new Uint8Array(await r.arrayBuffer());
           if (buf[0] === 0x89 && buf[1] === 0x50) img = await decodePNG(buf);

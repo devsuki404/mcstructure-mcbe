@@ -242,3 +242,51 @@ pre { white-space: pre-wrap; word-break: break-word; margin: 0; }
   .layout { grid-template-columns: 0 1fr 320px; }
   .left { display: none; }
 }
+
+/* ---------------------------------------------------------------- connect screen (hosted studio) */
+.connect { position: fixed; inset: 0; z-index: 50; background: #fff; overflow: auto; }
+.cx { max-width: 1180px; margin: 0 auto; padding: 0 32px 56px; }
+.cx-top { height: 72px; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); margin-bottom: 52px; }
+.cx-top .brand { flex: 1; }
+.cx-link { color: var(--text-2); text-decoration: none; font-weight: 500; }
+.cx-link:hover { color: var(--text); }
+.cx-body { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: start; }
+.cx-label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cx h1 { margin: 12px 0 14px; font-size: 44px; line-height: 1.05; letter-spacing: -.04em; font-weight: 700; max-width: 620px; }
+.cx-lead { font-size: 16px; color: #555; max-width: 600px; margin: 0 0 36px; }
+.cx-step { display: flex; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.cx-step > div { flex: 1; min-width: 0; }
+.cx-step .num { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--text); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; }
+.cx-step h3 { margin: 3px 0 6px; font-size: 16px; letter-spacing: -.01em; text-transform: none; color: var(--text); font-weight: 600; }
+.cx-step p { margin: 0 0 10px; color: var(--text-2); font-size: 14px; }
+.cx a { color: var(--text); }
+.cx-apps { flex-wrap: wrap; margin-bottom: 10px; }
+.cx-hint { font-size: 12.5px !important; color: var(--muted) !important; margin-top: 8px !important; }
+.cx-code { position: relative; }
+.cx-code pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 48px 12px 14px; white-space: pre-wrap; word-break: break-all; color: var(--text); margin: 0; }
+.cx-code.small pre { font-family: inherit; font-size: 13px; }
+.cx-code .copy { position: absolute; top: 7px; right: 7px; width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--text-2); }
+.cx-code .copy:hover { color: var(--text); background: var(--surface-2); }
+.cx-code .copy svg { width: 14px; height: 14px; grid-area: 1 / 1; }
+.cx-code .copy svg + svg, .cx-code .copy.done svg:first-child { display: none; }
+.cx-code .copy.done svg + svg { display: block; color: var(--accent); }
+.cx-status { position: sticky; top: 24px; }
+.cx-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); background: #fff; display: flex; flex-direction: column; gap: 16px; }
+.cx-card h3 { margin: 0; font-size: 15px; }
+.cx-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.cx-checks li { display: flex; gap: 12px; align-items: flex-start; }
+.cx-checks li div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cx-checks b { font-weight: 600; font-size: 13.5px; }
+.cx-checks span { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.cx-checks i { width: 20px; height: 20px; border-radius: 50%; flex: none; margin-top: 1px; border: 2px solid var(--line-strong); position: relative; }
+.cx-checks li.wait i { border-color: var(--line-strong); border-top-color: var(--text); animation: spin .9s linear infinite; }
+.cx-checks li.ok i { background: var(--accent); border-color: var(--accent); }
+.cx-checks li.ok i::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.cx-checks li.ok span { color: #15803d; }
+.cx-test p { margin: 0 0 8px; font-size: 13px; color: var(--text-2); }
+.cx-open { width: 100%; padding: 10px; font-size: 14px; font-weight: 500; }
+.cx-open:disabled { opacity: .35; cursor: not-allowed; }
+.cx-port { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.cx-port input { width: 90px; padding: 4px 8px; }
+.cx-note { font-size: 12px; color: var(--muted); margin: 14px 4px 0; line-height: 1.5; }
+@media (max-width: 960px) { .cx-body { grid-template-columns: 1fr; } .cx-status { position: static; } .cx h1 { font-size: 34px; } }

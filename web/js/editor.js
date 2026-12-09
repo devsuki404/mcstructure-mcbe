@@ -45,8 +45,16 @@ export class Editor {
     ctx.scene.add(this.ghost, this.boxGhost);
     this.buildUI();
     this.bindPointer();
+  }
+
+  /** server data (block names, templates, brush info); called once the server is reachable */
+  loadRemote() {
     this.loadBlockList();
-    this.setBrush('oak_planks', {});
+    this.setBrush(this.brush.name, this.brush.states);
+    this.api('/api/templates').then((list) => {
+      $('#tplSelect').innerHTML = list.map((t) => `<option value="${t.name}" title="${this.esc(t.desc)}">${t.name}</option>`).join('');
+      this.tplList = list; this.showTplDesc();
+    }).catch(() => {});
   }
 
   // ------------------------------------------------------------ UI
@@ -81,10 +89,6 @@ export class Editor {
     $('#selApply').addEventListener('click', () => this.applySelected());
     $('#selBrush').addEventListener('click', () => { if (this.selected?.block) this.setBrush(this.selected.block.name, { ...this.selected.block.states }); });
     $('#selCoords').addEventListener('click', () => { if (this.selected) { navigator.clipboard?.writeText(`${this.selected.x} ${this.selected.y} ${this.selected.z}`); this.toast('Coords copied'); } });
-    this.api('/api/templates').then((list) => {
-      $('#tplSelect').innerHTML = list.map((t) => `<option value="${t.name}" title="${this.esc(t.desc)}">${t.name}</option>`).join('');
-      this.tplList = list; this.showTplDesc();
-    }).catch(() => {});
     $('#tplSelect').addEventListener('change', () => this.showTplDesc());
     this.setTool('view');
   }

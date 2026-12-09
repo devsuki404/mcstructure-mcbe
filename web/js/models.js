@@ -2,7 +2,7 @@
 //   { from:[x,y,z], to:[x,y,z], faces:{ up|down|north|south|east|west: { tex, uv?, tint?, cull? } } }
 // plus "planes" for cross plants: { quad:[[x,y,z]x4], tex, tint, uv }.
 import { TINT } from './textures.js';
-import { getFacing, isStairs, isFence, isFenceGate, isWall, isPane, isSlab, isDoor, isTrap, stripNs } from '/core/blocks.js';
+import { getFacing, isStairs, isFence, isFenceGate, isWall, isPane, isSlab, isDoor, isTrap, stripNs } from '../core/blocks.js';
 
 const DIRS6 = ['up', 'down', 'north', 'south', 'east', 'west'];
 const CWD = { north: 'east', east: 'south', south: 'west', west: 'north', up: 'up', down: 'down' };

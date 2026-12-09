@@ -4,9 +4,11 @@ import { TexturePack } from './textures.js';
 import { Mesher } from './mesher.js';
 import { Editor } from './editor.js';
 import { decodeWorld, buildWorldMesh } from './worldmesh.js';
+import { SERVER, HOSTED } from './server.js';
+import { Connect } from './connect.js';
 
 const $ = (s) => document.querySelector(s);
-const api = (p, opts) => fetch(p, opts).then(async (r) => { const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.statusText); return j; });
+const api = (p, opts) => fetch(SERVER + p, opts).then(async (r) => { const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.statusText); return j; });
 const post = (p, body) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 // ------------------------------------------------------------------ three setup
@@ -396,7 +398,7 @@ renderer.domElement.addEventListener('click', (ev) => {
 async function uploadFiles(files) {
   for (const f of files) {
     const buf = await f.arrayBuffer();
-    const r = await fetch('/api/upload?name=' + encodeURIComponent(f.name), { method: 'POST', body: buf }).then((x) => x.json());
+    const r = await fetch(SERVER + '/api/upload?name=' + encodeURIComponent(f.name), { method: 'POST', body: buf }).then((x) => x.json());
     if (r.error) { alert(r.error); continue; }
     S.modelName = r.name; S.hidden.clear();
   }
@@ -408,7 +410,14 @@ const stage = document.querySelector('.stage');
 stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('dragging'); });
 stage.addEventListener('dragleave', () => stage.classList.remove('dragging'));
 stage.addEventListener('drop', (e) => { e.preventDefault(); stage.classList.remove('dragging'); uploadFiles(e.dataTransfer.files); });
-$('#btnDownload').addEventListener('click', () => { if (S.modelName) location.href = '/api/download?name=' + encodeURIComponent(S.modelName); });
+$('#btnDownload').addEventListener('click', async () => {
+  if (!S.modelName) return;
+  try {
+    const r = await fetch(SERVER + '/api/download?name=' + encodeURIComponent(S.modelName)); if (!r.ok) throw new Error(r.statusText);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
+    a.download = S.modelName + (S.world && !S.data ? '.mcworld' : '.mcstructure'); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { editor.toast('Download failed: ' + e.message, true); }
+});
 $('#btnSave').addEventListener('click', async () => {
   const r = await post('/api/save', { name: S.modelName });
   $('#runResult').className = 'result ok'; $('#runResult').textContent = 'saved ' + r.path;
@@ -460,14 +469,14 @@ async function doSnapshot(evt) {
 
 // ------------------------------------------------------------------ live events
 function connectEvents() {
-  const es = new EventSource('/api/events');
+  const es = new EventSource(SERVER + '/api/events');
   es.onopen = () => setStatus('on', 'Live');
   es.onerror = () => { setStatus('off', 'Offline'); };
   let t = null;
   es.onmessage = async (m) => {
     const e = JSON.parse(m.data);
     if (e.type === 'snapshot') { doSnapshot(e).catch((err) => console.error(err)); return; }
-    if (e.type === 'hello') return;
+    if (e.type === 'hello' || e.type === 'mcp') return;
     if (e.type === 'notes') { if (e.model === S.modelName) editor.loadNotes(S.modelName); return; }
     setStatus('busy', e.type === 'build' ? 'Building' : e.type[0].toUpperCase() + e.type.slice(1));
     clearTimeout(t); t = setTimeout(() => setStatus('on', 'Live'), 1200);
@@ -487,7 +496,10 @@ function connectEvents() {
 // ------------------------------------------------------------------ boot
 function fmtSize(n) { return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB'; }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const connect = HOSTED ? new Connect() : null;
+if (connect) { $('#liveDot').style.cursor = 'pointer'; $('#liveDot').title = 'Connection and setup'; $('#liveDot').addEventListener('click', () => connect.show()); }
 (async function boot() {
+  if (connect) await connect.run();
   $('#loading').classList.remove('hidden'); $('#loading').textContent = 'Loading textures';
   try { await tp.init(); } catch (e) {
     console.error(e); $('#loading').classList.add('hidden');
@@ -495,6 +507,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
     $('#notice').classList.remove('hidden'); return;
   }
   $('#loading').textContent = 'Rendering';
+  editor.loadRemote();
   const st = await refreshState();
   const root = st.root || '';
   document.querySelectorAll('.rootPath').forEach((e) => (e.textContent = root));

@@ -1,6 +1,6 @@
 {
   "name": "mcstructure-mcbe",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Build Minecraft Bedrock structures with AI over MCP, preview them in a 3D viewer, and export .mcstructure or .mcworld files",
   "license": "MIT",
@@ -15,6 +15,7 @@
     "mcp": "node mcp/server.js",
     "test": "node test/selftest.js && node test/tpl-test.js && node test/world-test.js && node test/city-test.js && node test/loot-test.js && node test/terrain-test.js",
     "tokens": "node scripts/token-report.js",
+    "build:pages": "node scripts/build-pages.js",
     "analyze": "node scripts/analyze-world.js"
   },
   "dependencies": {

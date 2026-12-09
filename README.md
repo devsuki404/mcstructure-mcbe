@@ -7,6 +7,9 @@ script, you watch it appear live, and you get a `.mcstructure` or `.mcworld` fil
 It works with any app that supports MCP: Claude Code, Claude Desktop, Google Antigravity, Cursor, VS Code,
 Windsurf, Codex and others.
 
+**Online studio:** https://devsuki404.github.io/mcstructure-mcbe/ walks you through the setup, checks that your AI
+app is connected, and then shows your builds live. The server still runs on your computer.
+
 ![A medieval house built with MCStructure Studio](docs/styled_house_medieval.jpg)
 
 ## Features
@@ -52,7 +55,9 @@ The server runs with `node <path-to-folder>/mcp/server.js`. Replace `<path-to-fo
 of the folder you cloned, for example `C:/Users/you/mcstructure-mcbe` or `/home/you/mcstructure-mcbe`. Forward
 slashes work on Windows too.
 
-After connecting, restart the app if needed and open http://localhost:3517 to watch the builds.
+After connecting, restart the app if needed and open http://localhost:3517 to watch the builds. You can also use
+the [online studio](https://devsuki404.github.io/mcstructure-mcbe/), which shows a live connection check: server
+found, AI app connected, first tool call verified.
 
 ### Claude Code
 
@@ -245,6 +250,9 @@ test/        tests
 - **Port 3517 is already in use.** Another copy is running. That is fine: the new server shares the running
   viewer. To use another port, set `MCB_PORT`.
 - **Snapshots do not work.** Keep the viewer tab open in your browser. The snapshot tool renders from it.
+- **The online studio cannot find the server.** Make sure your AI app is running (or run `npm start`), update with
+  `git pull` (version 0.4.0 or newer is needed), and use Chrome, Edge or Firefox. If the browser asks to let the
+  site use apps on your computer, choose Allow. Safari does not allow this connection; use http://localhost:3517.
 
 ## License
 

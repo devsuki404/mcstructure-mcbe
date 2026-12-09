@@ -15,6 +15,13 @@ in README.md (simple English, no emoji).
   template in every rotation + checker) + world/city/loot/terrain tests. `npm run tokens` regenerates
   docs/token-costs.md. `node test/mcp-smoke.js` drives the real MCP tools over stdio (snapshot needs the viewer).
 - Port override: env `MCB_PORT`.
+- Hosted studio (GitHub Pages, https://devsuki404.github.io/mcstructure-mcbe/): `scripts/build-pages.js` → `dist/`
+  (three.js from jsDelivr, `<meta name="mcb-mode" content="hosted">`), deployed by `.github/workflows/pages.yml` on
+  pushes touching web/ or core/. In hosted mode `web/js/server.js` points every request at `http://127.0.0.1:<port>`
+  and `web/js/connect.js` shows setup + live checks (`/api/status`: server, MCP client from `oninitialized` or a
+  proxy's `/api/mcp-hello`, tool-call count). The server sends CORS + `Access-Control-Allow-Private-Network` only for
+  `ALLOWED_ORIGINS` (+ env `MCB_ALLOW_ORIGIN`) and answers 403 to any other cross-site Origin. Viewer code must use
+  relative paths (`../core/…`) and `SERVER + '/api/…'`, never root-absolute URLs.
 
 ## Layout
 - `core/` — isomorphic ES modules (Node + browser, no build step)

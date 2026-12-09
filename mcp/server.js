@@ -25,6 +25,12 @@ const portArg = process.argv.indexOf('--port');
 const PORT = Number(portArg > 0 ? process.argv[portArg + 1] : process.env.MCB_PORT || 3517);
 const HTTP_ONLY = process.argv.includes('--http-only');
 const OUT_DIR = path.join(ROOT, 'output');
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+// Web pages allowed to use this local server (the hosted studio on GitHub Pages). Add more with MCB_ALLOW_ORIGIN=a,b
+const ALLOWED_ORIGINS = new Set(['https://devsuki404.github.io', ...(process.env.MCB_ALLOW_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean)]);
+// what the viewer's connect screen shows: which AI app is attached and when it last called a tool
+const mcpState = { client: null, since: null, lastCall: null, calls: 0 };
+const noteMcpCall = () => { mcpState.lastCall = Date.now(); mcpState.calls++; };
 const log = (...a) => console.error('[mcb]', ...a);
 
 setBlockData(JSON.parse(fs.readFileSync(path.join(ROOT, 'core/data/blocks.json'), 'utf8')));
@@ -281,11 +287,34 @@ function stateJSON() {
   };
 }
 
+function cors(req, res) {
+  const origin = req.headers.origin;
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return false;
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
+  return true;
+}
+
 async function handle(req, res) {
   const u = new URL(req.url, 'http://localhost');
   const p = decodeURIComponent(u.pathname);
+  const allowed = cors(req, res);
+  // Browsers always send Origin on cross-site requests: refuse other websites outright (no blind POSTs).
+  const origin = req.headers.origin;
+  if (origin && !allowed && origin !== `http://localhost:${PORT}` && origin !== `http://127.0.0.1:${PORT}`) { res.writeHead(403); return res.end('origin not allowed'); }
+  if (req.method === 'OPTIONS') {
+    if (!allowed) { res.writeHead(403); return res.end(); }
+    res.writeHead(204, {
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': req.headers['access-control-request-headers'] || 'Content-Type',
+      'Access-Control-Allow-Private-Network': 'true', // Chrome: public https page -> localhost
+      'Access-Control-Max-Age': '600',
+    });
+    return res.end();
+  }
   try {
     if (p === '/api/ping') return json(res, 200, { app: 'mcstructure-mcbe' });
+    if (p === '/api/status') return json(res, 200, { app: 'mcstructure-mcbe', version: PKG.version, port: PORT, root: ROOT.split(path.sep).join('/'), mcp: mcpState, viewers: sseClients.size });
     if (p === '/api/state') return json(res, 200, stateJSON());
     if (p === '/api/events') {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
@@ -356,9 +385,14 @@ async function handle(req, res) {
         if (fn) { pendingSnaps.delete(id); fn(JSON.parse(body).image); }
         return json(res, 200, { ok: true });
       }
+      if (p === '/api/mcp-hello') { // a second MCP process (proxy) tells the viewer owner which AI app it serves
+        const { client } = JSON.parse(body); mcpState.client = client || 'MCP client'; mcpState.since = Date.now();
+        broadcast({ type: 'mcp' }); return json(res, 200, { ok: true });
+      }
       if (p === '/api/tool') {
         const { tool, args } = JSON.parse(body);
         if (!TOOLS[tool]) return json(res, 404, { error: 'no tool' });
+        noteMcpCall();
         try { return json(res, 200, { result: await TOOLS[tool](args || {}) }); }
         catch (e) { return json(res, 200, { error: e.message }); }
       }
@@ -401,6 +435,7 @@ async function startMcp(proxy) {
     const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
   };
   const wrap = (tool) => async (args) => {
+    if (!proxy) noteMcpCall();
     try {
       const r = await call(tool, args);
       if (r && typeof r === 'object' && r.image) return { content: [{ type: 'image', data: r.image.data, mimeType: r.image.mimeType }, { type: 'text', text: r.text }] };
@@ -408,7 +443,7 @@ async function startMcp(proxy) {
     } catch (e) { return { content: [{ type: 'text', text: 'error: ' + e.message }], isError: true }; }
   };
 
-  const server = new McpServer({ name: 'mcstructure', version: '0.3.0' }, {
+  const server = new McpServer({ name: 'mcstructure', version: PKG.version }, {
     instructions: `Build Minecraft Bedrock structures. Viewer: http://localhost:${PORT}. Session persists between calls (models, aliases, vars).
 Workflow: view notes (user's pinned instructions) -> view guide topic=principles (once per session) -> pick 'style NAME' (guide topic=styles) and build with its role aliases -> build in sections (shell, frame, roof, openings, interior, landscape) using tpl prefabs -> read the auto-check lines -> view check before file save -> one snapshot at the end.
 Style rules: no plain boxes (L-shape, wing, porch, jetty, 2 roof heights); steep overhanging roofs (pitch=2 over=1 edge=E under); every surface a mix() of 3-4 similar blocks; darker base, lighter walls, darkest roof; timber frame posts every 3-4 placed 1 proud (frame ... out); recessed framed windows with shutters/sills; plants, paths and light around the house.
@@ -450,6 +485,12 @@ Placement rules: ground/floor y=0, walls from y=1; supports before attachments (
     inputSchema: { angle: z.enum(['iso', 'front', 'back', 'left', 'right', 'top']).optional(), size: z.number().int().optional(), model: z.string().optional() },
   }, wrap('snapshot'));
 
+  server.server.oninitialized = () => {
+    const c = server.server.getClientVersion();
+    const client = c ? `${c.title || c.name}${c.version ? ' ' + c.version : ''}` : 'MCP client';
+    if (proxy) fetch(`http://127.0.0.1:${PORT}/api/mcp-hello`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client }) }).catch(() => {});
+    else { mcpState.client = client; mcpState.since = Date.now(); broadcast({ type: 'mcp' }); }
+  };
   await server.connect(new StdioServerTransport());
   log(`MCP ready (${proxy ? 'proxying to existing viewer' : 'local session'})`);
 }
