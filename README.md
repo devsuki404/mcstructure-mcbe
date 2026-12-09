@@ -29,7 +29,7 @@ Windsurf, Codex and others.
 ## Install
 
 ```
-git clone https://github.com/cristoparker/mcstructure-mcbe.git
+git clone https://github.com/devsuki404/mcstructure-mcbe.git
 cd mcstructure-mcbe
 npm install
 ```

@@ -5,7 +5,7 @@
   "description": "Build Minecraft Bedrock structures with AI over MCP, preview them in a 3D viewer, and export .mcstructure or .mcworld files",
   "license": "MIT",
   "author": "Cristo Parker",
-  "repository": { "type": "git", "url": "https://github.com/cristoparker/mcstructure-mcbe.git" },
+  "repository": { "type": "git", "url": "https://github.com/devsuki404/mcstructure-mcbe.git" },
   "keywords": ["minecraft", "bedrock", "mcstructure", "mcp", "model-context-protocol", "claude", "three.js", "voxel"],
   "engines": { "node": ">=18" },
   "scripts": {

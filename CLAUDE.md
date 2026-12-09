@@ -2,7 +2,7 @@
 
 Local web viewer (Three.js, real resource-pack textures) for Minecraft **Bedrock** `.mcstructure` files, plus an
 **MCP server** so an AI assistant can build structures with very few tokens and export `.mcstructure`/`.mcworld`.
-Open source (MIT), GitHub repo cristoparker/mcstructure-mcbe (`main`). Push only when asked. User-facing docs are
+Open source (MIT), GitHub repo devsuki404/mcstructure-mcbe (`main`). Push only when asked. User-facing docs are
 in README.md (simple English, no emoji).
 
 ## Run
