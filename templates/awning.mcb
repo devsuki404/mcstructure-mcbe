@@ -1,0 +1,6 @@
+# tpl awning: 3-wide sloped canopy over a door or window, with lanterns hanging under it
+# params: roof=spruce_stairs light=lantern
+# origin: centre of the opening's top edge, in the wall plane z=0 (the canopy is at z=1, one above)
+set $roof[facing=north] -1,1,1 0,1,1 1,1,1
+set $roof[facing=north,half=top] -1,1,2 1,1,2
+set $light[hanging=true] -1,0,2 1,0,2

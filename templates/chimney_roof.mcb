@@ -1,0 +1,5 @@
+# tpl chimney_roof: 1x1 chimney stack that pokes 3 blocks out of a roof slope, campfire smoke on top
+# params: mat=bricks h=3
+# origin: the roof block the chimney stands on (y=0 is the first block above the roof surface)
+fill 0 -2 0 0 $h-1 0 $mat
+set campfire 0,$h,0

@@ -1,0 +1,11 @@
+# tpl flower_bed: 3x2 planter edged with trapdoors, mixed flowers
+# params: edge=spruce_trapdoor
+# origin: south-west planter cell; replaces the ground at y=-1 with dirt
+fill 0 -1 0 2 -1 1 grass_block
+set poppy 0,0,0
+set dandelion 1,0,0
+set allium 2,0,0
+set oxeye_daisy 0,0,1
+set cornflower 1,0,1
+set azure_bluet 2,0,1
+set $edge[facing=north,open=true] 0,0,2 1,0,2 2,0,2

@@ -1,0 +1,9 @@
+use styled_house
+set L[hanging=true] 3,4,3 7,4,3 13,4,5
+fill 13 5 5 13 7 5 iron_chain
+set iron_chain 5,8,3 5,7,3
+set L[hanging=true] 5,6,3
+tpl bed_nook 2 6 2 facing=s
+tpl kitchen 6 1 1 facing=s
+tpl table_chairs 4 1 4 facing=s
+fill 3 10 2 3 13 2 iron_chain   # bed_nook lantern: chain up to the steep roof

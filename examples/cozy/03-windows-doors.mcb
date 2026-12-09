@@ -1,0 +1,13 @@
+use cozy_cottage
+pal g=glass_pane w=stone_brick_stairs t=spruce_trapdoor
+# front arched windows (z=8) with shutters
+for x 3 8 5
+set g x,2,8 x+1,2,8 x,3,8 x+1,3,8
+set w[facing=west,half=top] x,4,8
+set w[facing=east,half=top] x+1,4,8
+set t[facing=south,open=true] x-1,2,9 x-1,3,9 x+2,2,9 x+2,3,9
+end
+# back windows, gable windows
+set g 3,2,0 4,2,0 3,3,0 8,2,0 8,3,0 0,7,4 0,8,4 12,7,6
+# side door to porch
+set spruce_door[facing=east] 0,1,4

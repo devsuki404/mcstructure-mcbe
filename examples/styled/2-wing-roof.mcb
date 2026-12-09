@@ -1,0 +1,3 @@
+use styled_house
+# wing roof first (lower, ridge perpendicular to the main roof), then the main upper floor overwrites the overlap
+roof 11 0 15 10 5 R ridge=z over=1 pitch=1 gable=U edge=E under

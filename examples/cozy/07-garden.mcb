@@ -1,0 +1,47 @@
+use cozy_cottage
+pal p=grass_path d=coarse_dirt v=vine
+# paths
+fill 14 0 10 16 0 16 p
+fill -4 0 8 -2 0 16 p
+fill -2 0 12 14 0 13 p
+set d 15,0,13 -3,0,10 2,0,12 8,0,13 15,0,15 -3,0,14
+set gravel 5,0,12 11,0,13 -4,0,15
+# cart
+fill 6 1 14 8 1 15 spruce_slab[half=top]
+set spruce_trapdoor[facing=north,open=true] 7,1,16
+set spruce_trapdoor[facing=south,open=true] 7,1,13
+set spruce_fence 5,1,14 5,1,15
+set hay_block 7,2,14
+set barrel 8,2,15
+# vegetable patch
+fill -7 0 9 -5 0 13 farmland
+fill -7 1 9 -5 1 13 wheat[age=7]
+fill -7 1 10 -5 1 10 carrots[age=7]
+line -8 1 8 -8 1 14 spruce_fence
+# flowers and grass along the walls
+set poppy 1,1,9 2,1,9 6,1,9 11,1,9 -7,1,3
+set dandelion 7,1,9 10,1,9 -6,1,6
+set oxeye_daisy 12,1,10 0,1,10 18,1,8
+set cornflower 13,1,11 -1,1,10
+set allium 9,1,10 19,1,9
+set rose_bush 11,1,10 -6,1,1
+set lilac 17,1,11
+set tall_grass -7,1,0 13,1,1 21,1,6 -1,1,-2
+set short_grass 4,1,10 10,1,11 20,1,10 -6,1,15 19,1,1 3,1,-2
+set fern -7,1,7 22,1,2 -3,1,-3
+# ivy on walls
+set v[facing=south] 0,4,9 0,5,9 1,5,9 2,5,9 0,3,9 6,5,9 11,5,9 12,4,9 12,5,9
+set v[facing=west] -1,6,1 -1,7,2 -1,6,2 -1,8,3 -1,7,3
+set v[facing=north] 2,5,-1 3,5,-1 3,4,-1 10,5,-1
+set v[facing=east] 18,3,4 18,2,4 18,4,8 18,3,8
+# prefabs: lamp posts by the wing path, a well
+tpl lamp_post 13 1 15
+tpl lamp_post 17 1 16
+tpl well 1 0 14
+# trees
+sphere 20 6 -1 2 oak_leaves
+fill 20 1 -1 20 6 -1 oak_log
+cyl -7 4 -2 2 2 spruce_leaves
+cyl -7 6 -2 1 2 spruce_leaves
+set spruce_leaves -7,8,-2
+fill -7 1 -2 -7 7 -2 spruce_log

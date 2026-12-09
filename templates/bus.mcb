@@ -1,0 +1,11 @@
+# tpl bus: city bus (3 wide, 10 long, 3 tall), front towards +z
+# params: body=yellow_concrete roof=white_concrete glass=light_gray_stained_glass_pane wheel=black_concrete
+# origin: rear-left corner on the road surface
+fill 0 0 0 2 0 9 $body
+set $wheel 0,0,1 2,0,1 0,0,8 2,0,8
+walls 0 1 0 2 2 9 $body
+fill 0 2 1 0 2 8 $glass
+fill 2 2 1 2 2 8 $glass
+fill 1 2 9 1 2 9 $glass
+fill 1 1 1 1 2 8 air
+fill 0 3 0 2 3 9 $roof

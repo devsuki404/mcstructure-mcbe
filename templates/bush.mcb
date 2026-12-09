@@ -1,0 +1,5 @@
+# tpl bush: small irregular leaf bush (place on grass, against walls or at corners)
+# params: leaves=oak_leaves accent=azalea_leaves_flowered
+# origin: bottom centre, on the ground
+set $leaves 0,0,0 1,0,0 0,0,1 -1,0,0 0,1,0
+set $accent 1,0,1

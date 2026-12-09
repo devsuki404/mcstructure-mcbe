@@ -1,0 +1,11 @@
+use riverlands
+terrain river 470,120 430,170 380,215 345,240 w=3 depth=2
+terrain lake 95 175 16 depth=4
+terrain paint 400 450 45 podzol on=grass_block edge=0.6
+terrain paint 130 320 35 mix(grass_block:3,moss_block:1) on=grass_block edge=0.5
+terrain paint 410 328 26 mix(grass_block:5,coarse_dirt:1) on=grass_block edge=0.7
+# village roads: graded cobble main street with lamp posts, dirt lanes; the west road bridges the lake
+road 330,330 495,330 w=5 style=cobble lamps=22 lamp=lamp_post
+road 410,332 410,380 430,440 w=3 style=dirt
+road 330,330 260,320 160,300 60,300 w=3 style=dirt
+road 495,330 505,300 w=3 style=dirt

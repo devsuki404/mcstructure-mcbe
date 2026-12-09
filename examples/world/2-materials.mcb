@@ -1,0 +1,4 @@
+use valley
+terrain paint 250 300 40 podzol on=grass_block edge=0.6
+terrain paint 90 60 30 mix(grass_block:3,moss_block:1) on=grass_block edge=0.5
+terrain path 190,215 190,180 200,150 230,120 mix(grass_path:3,coarse_dirt:1) w=3

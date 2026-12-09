@@ -1,0 +1,8 @@
+use valley
+forest 0 0 383 383 oak:4,birch:2,big_oak:1 spacing=7 density=0.55 maxh=95 biome=forest
+forest 0 0 383 383 spruce:3,pine:2 spacing=6 density=0.65 minh=95 maxslope=3 biome=taiga
+forest 210 270 300 340 dark_oak:2,spruce:1 spacing=6 density=0.8
+forest 40 40 140 80 cherry:1 spacing=8 density=0.6 biome=cherry_grove
+rocks 200 0 383 260 count=40 size=2
+cover 0 0 383 383 mix(short_grass:10,fern:2,poppy:1,dandelion:1,oxeye_daisy:1,cornflower:1) pct=28
+cover 0 0 383 383 mix(tall_grass:3,rose_bush:1,lilac:1) pct=2

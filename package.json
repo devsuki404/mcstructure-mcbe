@@ -1,0 +1,28 @@
+{
+  "name": "mcstructure-mcbe",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Build Minecraft Bedrock structures with AI over MCP, preview them in a 3D viewer, and export .mcstructure or .mcworld files",
+  "license": "MIT",
+  "author": "Cristo Parker",
+  "repository": { "type": "git", "url": "https://github.com/cristoparker/mcstructure-mcbe.git" },
+  "keywords": ["minecraft", "bedrock", "mcstructure", "mcp", "model-context-protocol", "claude", "three.js", "voxel"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "postinstall": "node scripts/setup-textures.js",
+    "setup": "node scripts/setup-textures.js --force",
+    "start": "node mcp/server.js --http-only",
+    "mcp": "node mcp/server.js",
+    "test": "node test/selftest.js && node test/tpl-test.js && node test/world-test.js && node test/city-test.js && node test/loot-test.js && node test/terrain-test.js",
+    "tokens": "node scripts/token-report.js",
+    "analyze": "node scripts/analyze-world.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "minecraft-data": "^3.119.0"
+  }
+}

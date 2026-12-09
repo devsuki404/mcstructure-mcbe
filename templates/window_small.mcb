@@ -1,0 +1,8 @@
+# tpl window_small: 1-wide 2-tall window with shutters and a flower box
+# params: glass=glass_pane shutter=spruce_trapdoor box=spruce_trapdoor flower=poppy
+# origin: lower glass block in the wall plane z=0; outside is +z
+set $glass 0,0,0 0,1,0
+set $shutter[facing=south,open=true] -1,0,1 -1,1,1 1,0,1 1,1,1
+set $box[facing=south,open=true] 0,-1,2
+set dirt 0,-1,1
+set $flower 0,0,1

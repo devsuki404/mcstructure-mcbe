@@ -1,0 +1,10 @@
+# tpl well: cobblestone well with water, fence posts and a small slab roof
+# params: stone=cobblestone post=spruce_fence roof=spruce_slab
+# origin: south-west corner at ground level (y=0 replaces the ground)
+walls 0 0 0 2 1 2 $stone
+set water 1,0,1 1,1,1
+fill 0 2 0 0 3 0 $post
+fill 2 2 2 2 3 2 $post
+fill 0 2 2 0 3 2 $post
+fill 2 2 0 2 3 0 $post
+fill 0 4 0 2 4 2 $roof

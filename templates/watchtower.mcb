@@ -1,0 +1,23 @@
+# tpl watchtower: 7x7 lookout tower (19 tall): stone base, timber shaft, overhanging fenced platform, roof, inside ladder, loot chest
+# params: base=mix(cobblestone:5,mossy_cobblestone:3,stone:2) log=spruce_log wall=mix(spruce_planks:4,stripped_spruce_log:1) floor=spruce_planks fence=spruce_fence roof=dark_oak_stairs door=spruce_door loot=outpost
+# origin: south-west corner, ground y=0; entrance faces +z. Landmark: place on a hill so it can be seen from far away.
+fill 1 0 1 5 0 5 $base
+walls 1 1 1 5 4 5 $base
+walls 1 5 1 5 10 5 $wall
+fill 1 1 1 1 11 1 $log
+fill 5 1 1 5 11 1 $log
+fill 1 1 5 1 11 5 $log
+fill 5 1 5 5 11 5 $log
+set $fence 3,7,1 3,7,5 1,7,3 5,7,3 3,3,1 1,3,3 5,3,3
+fill 0 11 0 6 11 6 $floor
+walls 0 12 0 6 12 6 $fence
+fill 0 12 0 0 14 0 $log
+fill 6 12 0 6 14 0 $log
+fill 0 12 6 0 14 6 $log
+fill 6 12 6 6 14 6 $log
+roof 0 0 6 6 14 $roof ridge=x over=1 gable=$floor
+fill 3 1 2 3 11 2 ladder[facing=south]
+set $door[facing=north] 3,1,5
+set lantern 2,1,4 1,12,1 5,12,5
+set chest[facing=east] 2,12,4
+loot 2 12 4 table=$loot

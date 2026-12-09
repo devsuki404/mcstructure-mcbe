@@ -1,0 +1,11 @@
+use riverlands
+forest 0 0 511 511 oak:4,birch:2,big_oak:1 spacing=7 density=0.5 maxh=92 biome=forest
+forest 0 0 511 511 spruce:3,pine:2 spacing=6 density=0.65 minh=92 maxslope=3 biome=taiga
+forest 355 410 445 495 dark_oak:3,big_oak:1 spacing=6 density=0.85 biome=roofed_forest
+forest 95 285 170 355 cherry:1,birch:1 spacing=8 density=0.6 biome=cherry_grove
+forest 200 380 300 470 birch:3,oak:1 spacing=6 density=0.6 biome=birch_forest
+rocks 300 0 511 250 count=60 size=2
+rocks 0 0 160 140 count=25 size=2
+cover 0 0 511 511 mix(short_grass:10,fern:2,poppy:1,dandelion:1,oxeye_daisy:1,cornflower:1,azure_bluet:1) pct=28
+cover 0 0 511 511 mix(tall_grass:3,rose_bush:1,lilac:1,peony:1) pct=2
+cover 0 0 511 511 mix(short_grass:3,fern:4,sweet_berry_bush:1) pct=30 on=podzol

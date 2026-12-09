@@ -1,0 +1,17 @@
+use embervale
+# every region has its own trees: dark forest (NW), temperate woods, snowy taiga (N), swamp, savanna scrub on the badlands, birch around spawn
+forest 60 60 260 260 dark_oak:3,big_oak:2,oak:1 spacing=6 density=0.85 on=grass_block,podzol,coarse_dirt biome=roofed_forest
+forest 0 200 639 639 oak:4,birch:2,big_oak:1,bush:1 spacing=9 density=0.4 maxslope=2 on=grass_block biome=forest
+forest 380 480 600 630 birch:3,tall_birch:1,oak:1 spacing=7 density=0.55 on=grass_block biome=birch_forest
+forest 0 0 639 240 spruce:3,fir:2,mega_spruce:1,pine:2 spacing=7 density=0.55 maxslope=3 maxh=140 on=snow,grass_block,podzol biome=cold_taiga
+forest 0 240 210 460 swamp_oak:3,willow:2,mangrove:1 spacing=8 density=0.6 on=grass_block,mud,moss_block biome=swampland
+forest 460 220 639 560 acacia:1,dead:3 spacing=18 density=0.35 on=grass_block,coarse_dirt,red_sand
+rocks 120 0 560 220 count=70 size=2
+rocks 470 230 639 540 count=30 size=2 B=mix(terracotta:3,orange_terracotta:2,red_sandstone:2,red_sand:1)
+rocks 60 60 260 260 count=25 size=1
+cover 0 0 639 639 mix(short_grass:10,fern:2,poppy:1,dandelion:1,oxeye_daisy:1,cornflower:1,azure_bluet:1) pct=26
+cover 0 0 639 639 mix(tall_grass:3,rose_bush:1,lilac:1,peony:1) pct=2
+cover 0 0 639 639 mix(fern:4,short_grass:3,brown_mushroom:1,red_mushroom:1) pct=30 on=podzol
+cover 0 240 215 460 mix(short_grass:4,fern:3,blue_orchid:1) pct=30 on=grass_block,moss_block,mud
+cover 0 240 215 460 waterlily pct=9 onwater
+cover 440 200 639 580 deadbush pct=4 on=red_sand,coarse_dirt

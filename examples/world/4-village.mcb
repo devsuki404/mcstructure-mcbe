@@ -1,0 +1,4 @@
+use valley
+paste styled_house 178 150 pad margin=4
+paste styled_house 214 128 rot=90 pad margin=4
+tpl well 200 top(200,170) 170

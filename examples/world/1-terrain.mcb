@@ -1,0 +1,9 @@
+# Demo world: valley with a river, a lake, mountains and forests, and a cottage village
+world valley size=384 seed=2026 preset=hills
+terrain mountain 300 80 70 85
+terrain mountain 330 170 50 60
+terrain mountain 60 330 60 55
+terrain river 0,210 120,230 220,200 383,250 w=5 depth=3
+terrain lake 120 110 22 depth=5
+terrain smooth 192 192 190 it=1
+terrain erode 220 20 383 260 it=15

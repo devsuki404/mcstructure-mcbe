@@ -1,0 +1,15 @@
+use styled_house
+fill 4 0 7 6 0 17 A
+fill 12 0 11 14 0 17 A
+fill 4 0 14 14 0 15 A
+tpl bush -1 1 7
+tpl bush 10 1 8
+tpl bush 16 1 6
+tpl bush 1 1 -1
+tpl bench 8 1 9
+tpl log_pile -4 1 6
+tpl lamp_post 3 1 16
+tpl lamp_post 15 1 16
+tpl tree_oak 19 1 1
+tpl tree_spruce -4 1 -2
+scatter -6 1 -4 20 18 Fl pct=22

@@ -1,0 +1,34 @@
+# Points of interest. Each one is a landmark you can see before you reach it, with loot that gets better the
+# further and more dangerous it is: spawn bonus -> village -> shrine (dungeon) -> swamp (temple) -> outpost -> summit (treasure).
+new m_spawn_tower
+tpl watchtower 0 0 0 loot=bonus
+new m_swamp_tower
+tpl watchtower 0 0 0 base=mix(mossy_cobblestone:4,cobblestone:2,mud_bricks:2) log=mangrove_log wall=mix(mangrove_planks:3,mud_bricks:1) floor=mangrove_planks fence=mangrove_fence roof=mangrove_stairs door=mangrove_door loot=temple
+new m_outpost
+tpl watchtower 0 0 0 base=mix(terracotta:3,orange_terracotta:2,cobblestone:2) log=dark_oak_log wall=mix(dark_oak_planks:3,stripped_dark_oak_log:1) floor=dark_oak_planks fence=dark_oak_fence roof=dark_oak_stairs door=dark_oak_door loot=outpost
+new m_summit
+tpl watchtower 0 0 0 base=mix(stone_bricks:3,cracked_stone_bricks:2,andesite:2) wall=mix(spruce_planks:3,stripped_spruce_log:1) loot=treasure
+new m_shrine
+tpl chapel 0 0 0 base=mix(mossy_stone_bricks:3,mossy_cobblestone:3,stone_bricks:2) loot=dungeon
+use embervale
+# spawn camp: watchtower on the SE hill with a view over the valley, campfire, bonus chest
+paste m_spawn_tower 466 538 face=w pad
+set campfire 476,top(476,546)+1,546
+tpl log_pile 478 top(478,549)+1 549
+tpl bench 473 top(473,550)+1 550
+# forest shrine (NW, easy): a chapel swallowed by the dark forest
+paste m_shrine 152 150 face=s pad margin=2
+ruin 150 top(156,160)-1 148 162 top(156,160)+26 170 pct=28 moss=50 vines=35 webs=8 debris=40 seed=3
+# swamp tower (W): a raised islet in the marsh
+terrain raise 86 336 9 h=5
+paste m_swamp_tower 82 332 face=e pad margin=2
+ruin 80 top(85,335)-1 330 90 top(85,335)+22 340 pct=12 moss=40 vines=45 webs=10 seed=5
+# badlands outpost (E): tower at the foot of the big mesa, raider camp around it
+paste m_outpost 536 342 face=w pad
+paste m_stall_red 530 354 face=n pad margin=1
+ruin 528 top(532,356)-1 352 536 top(532,356)+6 360 pct=35 moss=0 vines=0 webs=4 seed=7
+set campfire 532,top(532,348)+1,348
+rocks 520 330 560 370 count=6 size=2 B=mix(terracotta:3,orange_terracotta:2,red_sandstone:2)
+# frozen summit (N, the goal): weathered tower on the highest peak, buried-treasure loot
+paste m_summit 317 66 face=s pad margin=2
+ruin 315 top(320,69)-1 64 325 top(320,69)+22 75 pct=10 moss=10 vines=0 webs=6 seed=9

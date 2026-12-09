@@ -1,0 +1,7 @@
+# tpl window_arched: 2-wide, 2-tall glass window with arched top and open shutters
+# params: glass=glass_pane arch=stone_brick_stairs shutter=spruce_trapdoor
+# origin: lower-left glass block in the wall plane z=0; outside is +z
+set $glass 0,0,0 1,0,0 0,1,0 1,1,0
+set $arch[facing=west,half=top] 0,2,0
+set $arch[facing=east,half=top] 1,2,0
+set $shutter[facing=south,open=true] -1,0,1 -1,1,1 2,0,1 2,1,1

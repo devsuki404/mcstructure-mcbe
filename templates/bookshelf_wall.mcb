@@ -1,0 +1,7 @@
+# tpl bookshelf_wall: 3-wide bookshelf wall with a lectern in front
+# params: shelf=bookshelf
+# origin: west end at floor level, shelves along +x, reading side +z
+fill 0 0 0 2 1 0 $shelf
+set flower_pot 0,2,0
+set lantern 2,2,0
+set lectern[facing=south] 1,0,1

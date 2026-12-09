@@ -1,0 +1,12 @@
+# tpl window_framed: 2x2 window recessed 1 into the wall, log frame, trapdoor sill, stair hood
+# params: glass=glass_pane frame=stripped_spruce_log reveal=stripped_spruce_log sill=spruce_trapdoor head=spruce_stairs
+# origin: lower-left glass cell in the wall plane z=0; outside is +z; glass sits at z=-1 inside a reveal ring
+fill 0 0 0 1 1 0 air
+walls -1 -1 -1 2 2 -1 $reveal
+set $glass 0,0,-1 1,0,-1 0,1,-1 1,1,-1
+fill -1 -1 0 -1 2 0 $frame[axis=y]
+fill 2 -1 0 2 2 0 $frame[axis=y]
+fill 0 2 0 1 2 0 $frame[axis=x]
+fill 0 -1 0 1 -1 0 $frame[axis=x]
+set $sill[facing=south,half=top] 0,-1,1 1,-1,1
+set $head[facing=north,half=top] -1,2,1 0,2,1 1,2,1 2,2,1

@@ -1,0 +1,9 @@
+# Natural trails (A* around steep ground, water, trunks and buildings; meandering, ragged mixed edges).
+# The spawn trail is lit (safe first path); the further trails get darker and wilder.
+use embervale
+trail 462,542 440,495 421,378 w=3 style=dirt lights=14
+trail 218,368 190,280 160,178 w=3
+trail 218,372 150,360 92,336 w=3
+trail 418,382 480,365 532,348 w=3
+trail 326,300 330,220 320,80 w=2
+trail 340,410 300,440 240,462 w=2 style=dirt

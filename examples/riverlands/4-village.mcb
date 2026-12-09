@@ -1,0 +1,22 @@
+use riverlands
+# clear the woods off the building site first
+deforest 328 296 502 366
+# houses line both sides of the main street, fronts facing it; plaza at the crossroads (x 396-424) kept free
+street 335,330 495,330 village_cottage,village_medieval,village_cozy,village_nordic side=both gap=5 setback=2 w=5 walk=0 skip=396-424
+# lawns and garden flowers around the houses again
+cover 328 296 502 366 mix(short_grass:10,poppy:1,dandelion:1,oxeye_daisy:1,cornflower:1) pct=22
+tree oak 345 312
+tree birch 470 350
+tree oak 430 312
+# village square
+tpl well 409 top(410,323) 322
+tpl bench 403 top(403,320)+1 320
+tpl bench 416 top(416,320)+1 320
+tpl lamp_post 404 top(404,326)+1 326
+tpl lamp_post 416 top(416,326)+1 326
+# wheat farm with an irrigation channel south of the village, east of the lane
+terrain flatten 440 380 11 74
+terrain paint 440 380 8 farmland
+line 433 74 380 447 74 380 water
+cover 431 371 449 389 wheat[age=7] pct=100 on=farmland
+line 430 75 370 450 75 370 spruce_fence

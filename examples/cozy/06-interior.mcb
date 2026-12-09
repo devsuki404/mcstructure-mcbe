@@ -1,0 +1,29 @@
+use cozy_cottage
+pal B=stripped_spruce_log[axis=x] f=spruce_fence s=spruce_stairs
+# beams + hanging lanterns
+fill 1 5 2 8 5 2 B
+fill 1 5 6 8 5 6 B
+set lantern[hanging=true] 3,4,2 7,4,6 4,4,6
+# bed, shelves, chest
+set bed[facing=north] 1,1,2
+set bookshelf 3,1,1 4,1,1 5,1,1 3,2,1 5,2,1
+set flower_pot 4,2,1
+set chest[facing=east] 1,1,6
+# kitchen by the fireplace
+set smoker[facing=south] 9,1,2
+set barrel[facing=up] 10,1,2
+set crafting_table 11,1,2
+set furnace[facing=north] 10,1,6
+# table and chairs on a rug
+fill 3 0 4 6 0 6 spruce_planks
+fill 3 1 4 6 1 6 red_carpet
+set f 5,1,5
+set spruce_pressure_plate 5,2,5
+set s[facing=west] 4,1,5
+set s[facing=east] 6,1,5
+# wing: workshop
+set loom[facing=west] 16,1,4
+set crafting_table 16,1,5
+set barrel[facing=up] 14,1,4
+set iron_chain 15,5,6 15,6,6
+set lantern[hanging=true] 15,4,6

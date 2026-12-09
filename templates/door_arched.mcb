@@ -1,0 +1,9 @@
+# tpl door_arched: door with stone arch, step and lanterns on fence posts
+# params: door=spruce_door arch=stone_brick_stairs key=chiseled_stone_bricks step=stone_brick_slab post=spruce_fence
+# origin: lower door block in the wall plane z=0; outside is +z (stand at +z to enter)
+set $door[facing=north] 0,0,0
+set $arch[facing=west,half=top] -1,2,0
+set $arch[facing=east,half=top] 1,2,0
+set $key 0,2,0
+set $post -1,0,1 1,0,1
+set lantern -1,1,1 1,1,1

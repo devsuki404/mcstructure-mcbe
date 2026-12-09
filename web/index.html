@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCStructure Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2318181b'/%3E%3Cpath d='M4 6l4-2 4 2v4l-4 2-4-2z' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8M7 21v-7h10v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><span class="mark"><svg><use href="#i-cube"/></svg></span><span>MCStructure <em>Studio</em></span></div>
+  <div class="divider"></div>
+  <select id="modelSelect" class="select" title="Current model"></select>
+
+  <div class="seg views" role="group" aria-label="Camera">
+    <button data-view="iso" title="Isometric view">3D</button>
+    <button data-view="front" title="View from south">S</button>
+    <button data-view="right" title="View from east">E</button>
+    <button data-view="back" title="View from north">N</button>
+    <button data-view="left" title="View from west">W</button>
+    <button data-view="top" title="View from above">Top</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="actions">
+    <button id="btnOpen" class="icon-btn" title="Open a .mcstructure file"><svg><use href="#i-open"/></svg><span>Open</span></button>
+    <button id="btnSave" class="icon-btn" title="Save to the output folder"><svg><use href="#i-save"/></svg><span>Save</span></button>
+    <button id="btnDownload" class="icon-btn" title="Download as .mcstructure"><svg><use href="#i-download"/></svg><span>Download</span></button>
+    <input type="file" id="fileInput" accept=".mcstructure" hidden multiple>
+    <div class="divider"></div>
+    <button id="btnShot" class="icon-btn only" title="Save a PNG screenshot"><svg><use href="#i-camera"/></svg></button>
+    <button id="btnGallery" class="icon-btn only" title="Show every block (texture test)"><svg><use href="#i-grid"/></svg></button>
+    <details class="menu">
+      <summary class="icon-btn only" title="Display options"><svg><use href="#i-sliders"/></svg></summary>
+      <div class="menu-panel">
+        <div class="menu-title">Display</div>
+        <label class="switch"><span>Grid</span><input type="checkbox" id="optGrid" checked><i></i></label>
+        <label class="switch"><span>Ambient occlusion</span><input type="checkbox" id="optAO" checked><i></i></label>
+        <label class="switch" title="Worlds: load real blocks around the view centre"><span>World detail near camera</span><input type="checkbox" id="optNear" checked><i></i></label>
+        <label class="switch" title="Switch to the model the AI is building"><span>Follow AI builds</span><input type="checkbox" id="optFollow" checked><i></i></label>
+      </div>
+    </details>
+  </div>
+  <div id="liveDot" class="status off" title="Connection to the MCP server"><i></i><span>Offline</span></div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <section>
+      <header class="sec-head"><h3>Models</h3></header>
+      <ul id="modelList" class="list"></ul>
+    </section>
+    <section>
+      <header class="sec-head"><h3>Files</h3><button class="ghost-btn" id="btnRefreshFiles" title="Refresh"><svg><use href="#i-refresh"/></svg></button></header>
+      <ul id="fileList" class="list files"></ul>
+    </section>
+    <section class="grow">
+      <header class="sec-head"><h3>Blocks</h3><span id="blockCount" class="count"></span></header>
+      <div class="search"><svg><use href="#i-search"/></svg><input id="paletteFilter" placeholder="Filter blocks"></div>
+      <ul id="paletteList" class="list palette"></ul>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div id="viewport"></div>
+    <div id="toolbar" class="toolbar"></div>
+    <div id="toast" class="toast"></div>
+    <div id="dropHint" class="drop-hint"><div><svg><use href="#i-download"/></svg>Drop a .mcstructure file to open it</div></div>
+    <div class="hud tl" id="stats"></div>
+    <div id="worldBar" class="seg worldbar hidden">
+      <button id="btnOverview" title="Whole world (simplified columns)">Overview</button>
+      <button id="btnDetail" title="Full blocks for a 96x96 area around the view centre">Detail here</button>
+    </div>
+    <div class="hud bl" id="hover"></div>
+    <div class="hud br slicer">
+      <div class="slicer-title">Layers</div>
+      <label><span class="lbl">Min</span><input type="range" id="yMin" min="0" max="0" value="0"><span id="yMinV" class="val">0</span></label>
+      <label><span class="lbl">Max</span><input type="range" id="yMax" min="0" max="0" value="0"><span id="yMaxV" class="val">0</span></label>
+    </div>
+    <div id="loading" class="loading hidden">Rendering</div>
+    <div id="notice" class="notice hidden"></div>
+  </section>
+
+  <aside class="panel right">
+    <nav class="tabs seg">
+      <button class="tab active" data-tab="activity">Activity</button>
+      <button class="tab" data-tab="editor">Editor</button>
+      <button class="tab" data-tab="console">Console</button>
+      <button class="tab" data-tab="setup">Connect</button>
+    </nav>
+
+    <div class="tabpane active" id="tab-activity">
+      <p class="muted small">Builds from your AI assistant and from the console appear here.</p>
+      <ul id="activity" class="activity"></ul>
+    </div>
+
+    <div class="tabpane" id="tab-editor">
+      <div class="hint" id="toolHint"></div>
+      <section class="card">
+        <h4>Brush</h4>
+        <div class="row"><i id="brushSwatch" class="sw big"></i><input id="brushName" class="input" list="blockNames" placeholder="Block name" spellcheck="false"></div>
+        <datalist id="blockNames"></datalist>
+        <div id="brushStates" class="states"></div>
+        <label class="check"><input type="checkbox" id="autoFace" checked> Face blocks toward the camera</label>
+        <code id="brushSpec" class="spec"></code>
+      </section>
+      <section class="card">
+        <h4>Box tool</h4>
+        <select id="boxMode" class="input"><option value="fill">Fill with brush</option><option value="hollow">Hollow box</option><option value="walls">Four walls</option><option value="clear">Delete</option></select>
+      </section>
+      <section class="card">
+        <h4>Template</h4>
+        <div class="row"><select id="tplSelect" class="input"></select><select id="tplFacing" class="input narrow" title="Direction the template's outside faces"><option value="auto">auto</option><option>north</option><option>south</option><option>east</option><option>west</option></select></div>
+        <div id="tplDesc" class="muted small"></div>
+        <input id="tplParams" class="input" placeholder="Parameters, e.g. glass=white_stained_glass_pane" spellcheck="false">
+      </section>
+      <section class="card">
+        <h4>Selected block</h4>
+        <div id="selInfo" class="states"><span class="muted small">Pick the Inspect tool (V) and click a block.</span></div>
+        <div id="selActions" class="row wrap hidden"><button id="selApply" class="btn primary">Apply</button><button id="selBrush" class="btn">Use as brush</button><button id="selCoords" class="btn">Copy coords</button></div>
+      </section>
+      <section class="card">
+        <h4>Notes for the AI <button class="ghost-btn" id="noteCopy" title="Copy open notes as an instruction"><svg><use href="#i-copy"/></svg></button></h4>
+        <div id="noteWhere" class="muted small">General note (or pick a block with the Note tool)</div>
+        <textarea id="noteText" class="input" rows="2" placeholder="e.g. make this window 3 wide and add flower boxes"></textarea>
+        <div class="row end"><button id="noteAdd" class="btn primary">Add note</button></div>
+        <ul id="notesList" class="notes"></ul>
+      </section>
+      <section class="card">
+        <h4>Commands sent <button class="ghost-btn" id="cmdCopy" title="Copy commands"><svg><use href="#i-copy"/></svg></button></h4>
+        <pre id="cmdLog" class="result cmdlog"></pre>
+      </section>
+    </div>
+
+    <div class="tabpane" id="tab-console">
+      <textarea id="script" class="code-input" spellcheck="false" placeholder="# mcb script. Ctrl+Enter to run&#10;new demo&#10;pal p=oak_planks c=cobblestone&#10;fill 0 0 0 6 0 6 c&#10;walls 0 1 0 6 3 6 p"></textarea>
+      <div class="row">
+        <button id="btnRun" class="btn primary"><svg><use href="#i-play"/></svg>Run</button>
+        <button id="btnUndo" class="btn"><svg><use href="#i-undo"/></svg>Undo</button>
+        <span class="muted small push">Shift+click a block to insert its coordinates</span>
+      </div>
+      <pre id="runResult" class="result"></pre>
+      <details class="fold"><summary>Aliases</summary><pre id="aliases" class="result small"></pre></details>
+      <details class="fold" open><summary>Script reference</summary><pre id="help" class="help"></pre></details>
+    </div>
+
+    <div class="tabpane doc" id="tab-setup">
+      <p>This page is served by the MCP server. Your AI assistant and this viewer share one live session, so every build shows up here as it happens.</p>
+
+      <h4>Claude Code</h4>
+      <p class="small">Start Claude Code inside this folder and it loads <code>.mcp.json</code> automatically. To use it from any folder:</p>
+      <pre class="code">claude mcp add mcstructure -- node "<span class="rootPath"></span>/mcp/server.js"</pre>
+
+      <h4>Claude Desktop, Antigravity, Cursor and others</h4>
+      <p class="small">Add this to the app's MCP config file (for Claude Desktop: Settings, Developer, Edit Config), then restart the app.</p>
+      <pre class="code" id="desktopCfg"></pre>
+
+      <h4>Tools the AI gets</h4>
+      <ul class="small tools">
+        <li><b>build</b> runs a short build script (hundreds of blocks per call)</li>
+        <li><b>view</b> returns text views and a build checker</li>
+        <li><b>blocks</b> looks up block names and states</li>
+        <li><b>file</b> lists, loads and saves .mcstructure and .mcworld files</li>
+        <li><b>snapshot</b> takes a picture from this viewer (keep the tab open)</li>
+      </ul>
+
+      <h4>Use it in Minecraft</h4>
+      <p class="small">Saved files go to <code>output/</code>. In Bedrock, place a Structure Block, choose Load, then Import the file. Or copy it into a behavior pack's <code>structures/</code> folder and run <code>/structure load name ~ ~ ~</code>.</p>
+    </div>
+  </aside>
+</main>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

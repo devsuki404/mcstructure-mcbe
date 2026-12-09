@@ -1,0 +1,50 @@
+# Embervale village (the hub): cobble main street from the river bridge to the chapel, plaza with the tavern
+# (largest building, north side) and market, blacksmith by the bridge, houses along the street, farm + barn +
+# windmill south-east, dock on the lake. Needs the house models village_cottage/_medieval/_cozy/_nordic.
+new m_tavern
+tpl tavern 0 0 0
+new m_chapel
+tpl chapel 0 0 0
+new m_smith
+tpl blacksmith 0 0 0
+new m_stall_red
+tpl market_stall 0 0 0
+new m_stall_blue
+tpl market_stall 0 0 0 cloth=blue_wool cloth2=yellow_wool goods=pumpkin
+new m_barn
+tpl barn 0 0 0
+new m_mill
+tpl windmill 0 0 0
+use embervale
+deforest 214 330 446 470
+# roads: main street (bridges the river), lanes north (to the summit trail) and south (to the farm and lake)
+road 220,370 250,372 420,372 w=5 style=cobble lamps=20 lamp=lamp_post
+road 330,369 332,330 326,300 w=3 style=dirt
+road 340,375 346,410 338,445 w=3 style=dirt
+# plaza buildings: the tavern faces the plaza, the chapel closes the street's east end (sightline), smithy by the bridge
+paste m_tavern 318 351 face=s pad
+paste m_chapel 422 368 face=w pad margin=2
+paste m_smith 258 378 face=n pad
+paste m_stall_red 314 378 face=n pad margin=1
+paste m_stall_blue 321 378 face=n pad margin=1
+tpl well 333 top(334,381) 380
+tpl bench 330 top(330,379)+1 379
+tpl bench 339 top(339,379)+1 379
+# houses along the main street, fronts facing it (plaza x 310-352 and smithy kept free)
+street 274,372 418,372 village_cottage,village_medieval,village_cozy,village_nordic side=both gap=4 setback=2 w=5 walk=0 skip=310-352
+# farm: barn on the south lane, wheat field with irrigation, windmill on the field's east edge
+paste m_barn 352 398 face=w pad
+var fy=top(380,412)
+terrain flatten 380 412 17 fy
+fill 368 fy 402 392 fy 422 farmland
+line 368 fy 412 392 fy 412 water
+cover 368 402 392 422 mix(wheat[age=7]:5,carrots[age=7]:1,potatoes[age=7]:1) pct=100 on=farmland
+walls 367 fy+1 401 393 fy+1 423 spruce_fence
+set air 380,fy+1,401
+paste m_mill 398 400 face=w pad margin=2
+# lake dock (lane end) with the fisher's barrel
+tpl dock 223 top(225,467) 466
+cover 214 330 446 470 mix(short_grass:10,poppy:1,dandelion:1,oxeye_daisy:1,cornflower:1) pct=20
+tree oak 300 395
+tree birch 365 352
+tree oak 287 352

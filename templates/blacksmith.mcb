@@ -1,0 +1,31 @@
+# tpl blacksmith: 11x9 forge: timber-framed stone house + open workshop with lava hearth, anvil, smithing table, grindstone, blast furnace, chimney, weaponsmith loot
+# params: base=mix(cobblestone:5,stone:3,andesite:2) wall=mix(stone_bricks:4,cobblestone:3,andesite:2) log=dark_oak_log roof=deepslate_tile_stairs hearth=mix(bricks:3,stone_bricks:2) glass=glass_pane door=dark_oak_door loot=blacksmith
+# origin: south-west corner, floor y=0; door and open workshop face +z (house part west x0-5, workshop east x6-10)
+fill 0 0 0 10 0 8 $base
+walls 0 1 0 5 4 8 $wall
+frame 0 1 0 5 4 8 $log every=4
+fill 6 1 0 9 4 0 $wall
+fill 10 1 0 10 4 0 $log
+fill 10 1 8 10 4 8 $log
+fill 10 1 4 10 4 4 $log
+fill 10 4 1 10 4 7 $log[axis=z]
+fill 6 4 8 9 4 8 $log[axis=x]
+roof 0 0 10 8 4 $roof ridge=x over=1 gable=$wall
+fill 7 1 0 9 1 2 $hearth
+set lava 8,1,1
+fill 8 2 0 8 9 0 $hearth
+set campfire 8,10,0
+set $door[facing=north] 3,1,8
+fill 5 1 4 5 2 4 air
+set $glass 2,2,8 2,2,0 0,2,3 0,2,5
+set anvil 8,1,5
+set smithing_table 6,1,2
+set blast_furnace[facing=east] 6,1,1
+set grindstone 9,1,7
+set chest[facing=west] 9,1,3
+set chest[facing=south] 1,1,1
+set crafting_table 2,1,1
+set bed[facing=north] 1,1,6
+set lantern 4,1,1 6,1,7
+loot 9 1 3 table=$loot
+loot 1 1 1 table=toolsmith

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcstructure": {
+      "command": "node",
+      "args": ["mcp/server.js"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# tpl street_lamp: dark metal street lamp with an arm reaching over the road and a hanging lantern
+# params: pole=polished_blackstone_wall arm=polished_blackstone_slab[half=top] light=lantern h=5
+# origin: pole base on the sidewalk; the arm points to +z (towards the road)
+fill 0 0 0 0 $h-1 0 $pole
+set $arm 0,$h,0 0,$h,1 0,$h,2
+set $light[hanging=true] 0,$h-1,2

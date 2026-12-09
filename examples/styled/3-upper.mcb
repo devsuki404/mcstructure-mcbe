@@ -1,0 +1,9 @@
+use styled_house
+# upper floor: planks floor, plaster walls in a timber frame, jetty braces under the overhang
+fill 0 5 0 10 5 7 O
+walls 0 5 0 10 8 7 U
+fill 1 6 1 9 8 6 air
+frame 0 5 0 10 8 7 P every=3 beams=5,8
+fill 0 4 7 10 4 7 E[facing=north,half=top]
+# main roof: steep, overhanging, trimmed gable ends, braced eaves
+roof 0 0 10 7 9 R ridge=x over=1 pitch=2 gable=U edge=E under

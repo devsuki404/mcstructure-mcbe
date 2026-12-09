@@ -1,0 +1,7 @@
+# tpl table_chairs: fence+plate table with two stair chairs (east/west of the table)
+# params: wood=spruce
+# origin: the table block, on the floor
+set $wood_fence 0,0,0
+set $wood_pressure_plate 0,1,0
+set $wood_stairs[facing=west] -1,0,0
+set $wood_stairs[facing=east] 1,0,0

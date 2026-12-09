@@ -1,0 +1,10 @@
+# tpl chimney: slim 2x1 chimney against an outside wall: small fire-box at the bottom, tapered with stairs, two smoking campfires on top inside a trapdoor crown
+# params: mat=bricks stairs=brick_stairs h=9 crown=spruce_trapdoor
+# origin: bottom-left of the stack on the ground, touching the house wall at z=-1; the chimney sticks out to +z. Pick h so the top ends 1-3 blocks above the roof where it passes.
+fill 0 0 0 1 2 1 $mat
+set $stairs[facing=north] 0,3,1 1,3,1
+fill 0 3 0 1 $h-1 0 $mat
+set campfire 0,$h,0 1,$h,0
+set $crown[facing=south,open=true] 0,$h,1 1,$h,1
+set $crown[facing=west,open=true] -1,$h,0
+set $crown[facing=east,open=true] 2,$h,0

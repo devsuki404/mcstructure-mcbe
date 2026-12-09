@@ -1,0 +1,9 @@
+# tpl bed_nook: bed (head north) with bedside barrel, chest at the foot and a hanging lantern
+# params: wood=spruce
+# origin: foot of the bed on the floor; headboard is at z=-1, needs ceiling at y=3 for the lantern
+set bed[facing=north] 0,0,0
+set barrel[facing=up] 1,0,-1
+set flower_pot 1,1,-1
+set chest[facing=north] 0,0,1
+set iron_chain 1,3,0
+set lantern[hanging=true] 1,2,0

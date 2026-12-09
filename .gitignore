@@ -1,0 +1,9 @@
+node_modules/
+output/
+resource_pack/
+.reference-mcstructure/
+templates/user/
+*.log
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

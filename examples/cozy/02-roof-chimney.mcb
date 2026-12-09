@@ -1,0 +1,9 @@
+use cozy_cottage
+pal R=brick_stairs S=stone_bricks
+# terracotta-look gable roof, ridge along x, stone gable ends
+roof 0 0 12 8 6 R ridge=x over=1 gable=S
+# weathered tiles
+replace brick_stairs mud_brick_stairs 3 6 -1 4 9 9
+replace brick_stairs mud_brick_stairs 9 7 6 10 9 9
+# slim 2x1 brick chimney on the back wall, 2 above the eave, smoking campfires on top
+tpl chimney 10 0 -1 facing=n h=10 mat=mix(bricks:4,stone_bricks:1) stairs=brick_stairs

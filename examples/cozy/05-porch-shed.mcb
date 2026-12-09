@@ -1,0 +1,24 @@
+use cozy_cottage
+pal L=spruce_log R=brick_stairs r=brick_slab[half=top] P=spruce_planks c=cobblestone m=mossy_cobblestone
+# west lean-to porch on log posts
+fill -5 0 1 -1 0 7 P
+for z 1 7 3
+fill -5 1 z -5 3 z L
+end
+fill -6 4 0 -6 4 8 R[facing=east]
+fill -5 4 0 -4 4 8 r
+fill -3 5 0 -3 5 8 R[facing=east]
+fill -2 5 0 -1 5 8 r
+set lantern[hanging=true] -4,3,4
+# firewood stack, barrels, water
+fill -4 1 6 -2 2 7 spruce_log[axis=x]
+set barrel[facing=up] -2,1,1 -2,1,2 -3,1,1
+set cauldron -4,1,2
+set composter -1,1,7
+# little dry-stone shed
+walls 18 1 11 21 3 14 c
+fill 18 1 11 21 1 14 m replace=c
+fill 18 0 11 21 0 14 c
+roof 18 11 21 14 4 R ridge=x gable=c
+set spruce_door[facing=west] 18,1,13
+set hay_block 20,1,12 20,2,12 20,1,13

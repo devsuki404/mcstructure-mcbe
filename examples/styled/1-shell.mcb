@@ -1,0 +1,16 @@
+# Styled house demo: the same script works with any `style` (change the line below)
+new styled_house
+style cottage
+pal G=grass_block
+fill -6 0 -4 20 0 18 G
+# main house 11x7 ground floor (stone), upper floor jettied 1 over the front
+fill 0 0 0 10 0 6 F
+walls 0 1 0 10 1 6 F
+walls 0 2 0 10 4 6 W
+fill 1 1 1 9 4 5 air
+# east wing 5 wide, reaching forward (L-shape), one storey
+fill 11 0 0 15 0 10 F
+walls 11 1 0 15 1 10 F
+walls 11 2 0 15 4 10 W
+fill 12 1 1 14 4 9 air
+fill 10 1 2 11 3 3 air

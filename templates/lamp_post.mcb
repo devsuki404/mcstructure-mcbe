@@ -1,0 +1,5 @@
+# tpl lamp_post: fence post with a lantern on top
+# params: post=spruce_fence h=3 light=lantern
+# origin: base of the post (stand it on ground)
+fill 0 0 0 0 $h-1 0 $post
+set $light 0,$h,0

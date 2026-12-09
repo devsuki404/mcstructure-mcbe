@@ -1,0 +1,22 @@
+new cozy_cottage
+pal G=grass_block S=stone_bricks M=mossy_stone_bricks c=cobblestone m=mossy_cobblestone a=andesite q=polished_andesite P=spruce_planks
+# ground pad
+fill -8 0 -4 22 0 16 G
+# main house 13x9: foundation, floor, stone walls (to y6 under the eaves)
+fill 0 0 0 12 0 8 S
+fill 1 0 1 11 0 7 P
+walls 0 1 0 12 6 8 c
+walls 0 1 0 12 1 8 S
+# weathering patches
+fill 0 1 5 0 3 8 m replace=c
+fill 3 2 8 6 3 8 m replace=c
+fill 9 3 0 12 5 0 m replace=c
+fill 7 4 8 9 6 8 a replace=c
+fill 0 2 0 2 2 0 M replace=S
+fill 0 1 0 4 1 0 M replace=S
+fill 8 1 8 12 1 8 M replace=S
+# corner quoins
+for y 2 6
+set q 0,y,0 12,y,0 0,y,8 12,y,8
+end
+fill 1 1 1 11 6 7 air

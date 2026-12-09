@@ -1,0 +1,6 @@
+# tpl bench: 2-seat bench with trapdoor arm rests, back against north (sitters face +z)
+# params: wood=spruce
+# origin: west seat, on the ground
+set $wood_stairs[facing=north] 0,0,0 1,0,0
+set $wood_trapdoor[facing=west,open=true] -1,0,0
+set $wood_trapdoor[facing=east,open=true] 2,0,0

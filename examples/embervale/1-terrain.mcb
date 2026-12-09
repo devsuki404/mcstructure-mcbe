@@ -1,0 +1,29 @@
+# Embervale: 640x640 adventure map, built like a game level.
+# Spawn camp on a SE hill overlooks the village hub in the centre; trails lead to 4 points of interest of rising
+# danger, each with its own climate and landmark: forest shrine (NW) -> swamp tower (W) -> badlands outpost (E)
+# -> frozen summit (N, the goal: the highest peak, visible from spawn).
+world embervale size=640 seed=ember preset=hills
+# north: snowy range with one dominant summit
+terrain mountain 320 70 120 100 sharp=1.7
+terrain mountain 185 55 75 55
+terrain mountain 460 60 85 62
+terrain mountain 585 150 60 40
+terrain erode 60 0 639 230 it=16
+# east: badlands mesas and buttes
+terrain mesa 565 300 42 24
+terrain mesa 610 410 30 18 tiers=1
+terrain mesa 500 450 18 14 tiers=1
+terrain noise 470 220 639 520 amp=3 scale=30
+# west: low swamp basin
+terrain lower 95 340 105 h=8
+terrain smooth 95 340 105 it=2
+# village plateau and the spawn hill
+terrain flatten 330 375 72 71 k=0.85
+terrain smooth 330 375 82 it=2
+terrain mountain 470 545 48 20 sharp=1.2
+terrain flatten 470 545 10 top(470,545)
+terrain smooth 470 545 16 it=1
+# climates: material rules per region (ragged borders)
+terrain climate snowy 320 20 175 edge=0.45
+terrain climate badlands 575 370 150 edge=0.45
+terrain climate swamp 95 340 120 edge=0.45

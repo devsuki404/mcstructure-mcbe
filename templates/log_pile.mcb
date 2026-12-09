@@ -1,0 +1,6 @@
+# tpl log_pile: stacked firewood with a slab cover, good beside doors, sheds and chimneys
+# params: log=spruce_log cover=spruce_slab
+# origin: west end, on the ground; pile runs along +x, 1 deep
+fill 0 0 0 2 1 0 $log[axis=z]
+set $log[axis=z] 1,2,0
+set $cover 0,2,0 2,2,0

@@ -1,0 +1,6 @@
+# tpl kitchen: smoker, barrel, crafting table, water cauldron in a row along +x, facing +z
+# origin: west end of the row, on the floor
+set smoker[facing=south] 0,0,0
+set barrel[facing=up] 1,0,0
+set crafting_table 2,0,0
+set cauldron[fill_level=6] 3,0,0

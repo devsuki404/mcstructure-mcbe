@@ -1,0 +1,12 @@
+use embervale
+# snowmelt river from below the summit, past the village's west edge, into the lake
+terrain river 300,178 306,240 274,300 246,350 240,420 230,470 w=4 depth=3
+terrain lake 225 508 40 depth=5
+# swamp pools, and a tarn under the summit (snowy climate freezes its surface)
+terrain lake 70 300 16 depth=2
+terrain lake 125 398 13 depth=2
+terrain lake 352 150 9 depth=3
+# ground variation: podzol + coarse dirt under the dark forest, moss in the swamp, worn grass in the village
+terrain paint 160 160 85 mix(podzol:3,grass_block:4,coarse_dirt:1) on=grass_block edge=0.6
+terrain paint 95 340 90 mix(moss_block:1,grass_block:4) on=grass_block edge=0.6
+terrain paint 330 375 60 mix(grass_block:8,coarse_dirt:1) on=grass_block edge=0.7

@@ -1,0 +1,7 @@
+# tpl tree_spruce: small conical spruce
+# params: log=spruce_log leaves=spruce_leaves
+# origin: trunk base (on grass)
+cyl 0 3 0 2 2 $leaves
+cyl 0 5 0 1 2 $leaves
+set $leaves 0,7,0
+fill 0 0 0 0 6 0 $log

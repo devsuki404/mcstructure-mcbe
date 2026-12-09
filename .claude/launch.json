@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "viewer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "mcp/server.js",
+        "--http-only"
+      ],
+      "port": 3517
+    },
+    {
+      "name": "viewer-live",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "mcp/server.js",
+        "--http-only",
+        "--port",
+        "3518"
+      ],
+      "port": 3518
+    }
+  ]
+}

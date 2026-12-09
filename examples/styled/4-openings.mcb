@@ -1,0 +1,14 @@
+use styled_house
+tpl door_arched 5 1 6 facing=s door=D post=f
+tpl window_framed 2 2 6 facing=s glass=G frame=X reveal=X sill=T
+tpl window_framed 7 2 6 facing=s glass=G frame=X reveal=X sill=T
+tpl window_small 2 6 7 facing=s glass=G shutter=T box=T
+tpl window_small 5 6 7 facing=s glass=G shutter=T box=T
+tpl window_small 8 6 7 facing=s glass=G shutter=T box=T
+tpl window_small 3 2 0 facing=n glass=G shutter=T box=T
+tpl window_small 7 6 0 facing=n glass=G shutter=T box=T
+tpl window_framed 15 2 4 facing=e glass=G frame=X reveal=X sill=T
+tpl door_arched 13 1 10 facing=s door=D post=f
+tpl window_small 13 6 10 facing=s glass=G shutter=T box=T
+tpl dormer 5 10 7 facing=s wall=U glass=G roof=R slab=r
+tpl chimney_roof 8 17 2 mat=C
